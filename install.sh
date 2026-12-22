@@ -13,7 +13,7 @@ declare -A SCRIPT=(
     [reseau]=script_install-reseau.sh
     [nano]=script_nano-config.sh
     [shell]=script_shell.sh
-    [alias]=script_allias.sh
+    [alias]=script_alias.sh
     [historique]=script_zshhistory.sh
     [ssh]=script_ssh-config.sh
 )
