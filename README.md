@@ -44,7 +44,7 @@ construisant un outil concret, réutilisable et évolutif.
 |--------|------|
 | `install.sh` | Détecte l'environnement et orchestre l'installation |
 | `script_alias.sh` | Ajoute des alias personnalisés à Zsh |
-| `script_install_reseau.sh` | Installe un menu interactif d'outils réseau | 
+| `script_install-reseau.sh` | Installe un menu interactif d'outils réseau | 
 | `script_nano-config.sh` | Personnalise l'éditeur Nano |
 | `script_paquets.sh` | Installe les paquets & outils sélectionnés |
 | `script_shell.sh` | Installe et configure Zsh et ses personnalisations |
@@ -58,10 +58,10 @@ conserver une structure lisible et de faciliter la maintenance.
 
 ``` text
 VM-Configurations/
-├── lib/                        # Ressources et explications liées au projet
+├── lib/                        # Ressources communes
 ├── install.sh                  # Script principal : orchestration
 ├── script_alias.sh             # Alias personnalisés
-├── script_install_reseau.sh    # Menu interactif d'outils réseau
+├── script_install-reseau.sh    # Menu interactif d'outils réseau
 ├── script_nano-config.sh       # Configuration de Nano
 ├── script_paquets.sh           # Installation des paquets
 ├── script_shell.sh             # Installation et personnalisation de Zsh
@@ -90,7 +90,7 @@ réseau configuré en **NAT** permet généralement d'accéder à Internet.
 > système. Consultez son contenu ainsi que celui des scripts appelés
 > avant de l'exécuter, en particulier si vous utilisez le projet sur une
 > machine de production.
-
+> Le script écrase votre configuration `~\.zshrc` !
 ### Procédure
 
 Clonez le dépôt :
@@ -165,7 +165,7 @@ j'utilise régulièrement.
 <br>*Vous pouvez modifier ce fichier pour ajouter vos propres alias ou
 remplacer ceux qui ne correspondent pas à votre utilisation.*
 
-### `script_install_reseau.sh` --- Le menu d'outils réseau
+### `script_install-reseau.sh` --- Le menu d'outils réseau
 
 Dans le cadre de mes travaux en informatique et en cybersécurité, je
 consulte régulièrement certaines informations réseau : 
@@ -225,7 +225,7 @@ set mouse
 # Afficher en permanence la position du curseur
 set constantshow
 
-# Enregistrer à la sortie si nécessaire
+# Enregistrer à la sortie sans demander de confirmation
 set saveonexit
 ```
 
@@ -356,6 +356,15 @@ suffit donc de lancer une nouvelle instance de `nano`.
 
 > Si un changement ne semble pas pris en compte, ouvrez une nouvelle
 > session avant de relancer toute l'installation.
+
+## Options
+
+| Commande | Effet |
+|---|---|
+| `bash install.sh --verifier` | contrôle les fichiers, n'installe rien |
+| `sudo bash install.sh --sans ssh` | toutes les étapes sauf SSH |
+| `sudo bash install.sh --seulement nano,alias` | étapes choisies |
+| `sudo SSH_PORT=2200 bash install.sh` | autre port SSH |
 
 ## Personnalisation et évolution
 
