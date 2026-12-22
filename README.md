@@ -36,7 +36,7 @@ construisant un outil concret, réutilisable et évolutif.
     installation](#vérifications-après-installation)
 -   [Personnalisation et évolution](#personnalisation-et-évolution)
 -   [IA et démarche d'apprentissage](#ia-et-démarche-dapprentissage)
--   [Auteur](#auteur)
+-   [Auteur et licence](#auteur-et-licence)
 
 ## Fonctionnalités
 
@@ -414,8 +414,10 @@ laboratoires et les environnements de test.
 * [Commandes nano](https://www.nano-editor.org/dist/latest/nanorc.5.html)
 * [Apprendre le bash scripting](https://www.stephane-robert.info/docs/admin-serveurs/linux/exploiter/scripts/shell/)
 * [Utiliser lynis](https://www.it-connect.fr/scan-de-votre-systeme-unix-avec-lynis/)
-## Auteur
 
+## Auteur et licence 
+
+Ce projet est distribué sous licence MIT. Voir le fichier [LICENSE](LICENSE).
 **Auteur :** [loschoe](https://github.com/loschoe)
 
 Le projet est partagé librement sur GitHub. Vous pouvez le consulter, le
