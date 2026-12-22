@@ -418,6 +418,7 @@ laboratoires et les environnements de test.
 ## Auteur et licence 
 
 Ce projet est distribué sous licence MIT. Voir le fichier [LICENSE](LICENSE).
+
 **Auteur :** [loschoe](https://github.com/loschoe)
 
 Le projet est partagé librement sur GitHub. Vous pouvez le consulter, le
