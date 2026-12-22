@@ -204,24 +204,33 @@ else
     ok "Shell par défaut : Zsh (effectif à la prochaine connexion)."
 fi
 
-# 8. Police de GNOME Terminal (seulement si une session graphique est ouverte)
+# 8. Police et thème sombre de GNOME Terminal (seulement si une session graphique est ouverte)
 BUS="/run/user/$(id -u "$TARGET_USER")/bus"
 if command -v gsettings > /dev/null && [[ -S "$BUS" ]]; then
     g() { en_tant_que "$TARGET_USER" env DBUS_SESSION_BUS_ADDRESS="unix:path=$BUS" gsettings "$@"; }
     if id=$(g get org.gnome.Terminal.ProfilesList default 2> /dev/null); then
         id=${id//\'/}
         schema="org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:$id/"
+
+        # Police
         if g set "$schema" use-system-font false && g set "$schema" font 'MesloLGS NF 12'; then
             ok "Police de GNOME Terminal : MesloLGS NF 12."
         else
             alerte "Police de GNOME Terminal non modifiée."
         fi
+
+        # Thème sombre (fond, texte et bordures de la fenêtre)
+        if g set "$schema" use-theme-colors false \
+            && g set "$schema" background-color 'rgb(30,30,46)' \
+            && g set "$schema" foreground-color 'rgb(205,214,244)' \
+            && g set org.gnome.Terminal.Legacy.Settings theme-variant 'dark'; then
+            ok "Thème sombre appliqué à GNOME Terminal."
+        else
+            alerte "Thème sombre de GNOME Terminal non modifié."
+        fi
     else
-        info "GNOME Terminal absent : choisis la police MesloLGS NF dans ton terminal."
+        info "GNOME Terminal absent : choisis la police MesloLGS NF et un thème sombre dans ton terminal."
     fi
 else
     info "Pas de session graphique : en SSH, installe MesloLGS NF sur TON poste client."
 fi
-
-if [[ $PARTIEL -eq 1 ]]; then exit "$RC_PARTIEL"; fi
-ok "Environnement Zsh prêt (ouvre un nouveau terminal)."
